@@ -3336,6 +3336,7 @@ function switchView(viewId, btn) {
     createakun: 'Rekap Create Akun & OTP API'
   };
   document.getElementById('pageTitle').textContent = titles[resolvedView] || 'Dashboard';
+  if (resolvedView === 'createakun' && typeof renderCreateAkunModule === 'function') renderCreateAkunModule();
 
   if (viewId === 'simulator') {
     setTimeout(() => {
@@ -5279,6 +5280,7 @@ function renderAll() {
   renderAuditTable();
   renderDailyTable();
   renderLedgerTable();
+  if (typeof renderCreateAkunModule === 'function') renderCreateAkunModule();
 }
 
 
@@ -5969,12 +5971,16 @@ renderAll();
         window.applyCloudPayload(remoteData);
         isApplyingRemote = false;
       }
-    } else if (transactions.length > 0 || salesTransactions.length > 0 || opsTransactions.length > 0 || reminders.length > 0) {
+    } else if (transactions.length > 0 || salesTransactions.length > 0 || opsTransactions.length > 0 || reminders.length > 0 || akunCreateLogs.length > 0 || akunUsageLogs.length > 0 || akunApiTransactions.length > 0) {
       await window.syncToCloudStorage({
         transactions,
         salesTransactions,
         opsTransactions,
         reminders,
+        akunCreateLogs,
+        akunUsageLogs,
+        akunApiTransactions,
+        akunOtpConfig,
         appSettings,
         updatedAt: new Date().toISOString()
       });
